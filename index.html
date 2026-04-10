@@ -1,1 +1,234 @@
-#index.html
+
+<!DOCTYPE html>
+<html>
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Validador QR</title>
+
+  <!-- ✅ Importa la fuente Montserrat -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(to bottom, #fcf9f6, #EFE9E2);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+.container {
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+.container_b {
+  padding: 0 15px;
+}
+
+.banner {
+  background-color: #e7d6c4;
+  border: 1px solid #c4a67d;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 30px;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  font-weight: regular;
+  color: #2a2a2a;
+}
+
+.card {
+  border: 1px solid #b58952;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 3px rgba(190,159,118,0.7);
+  overflow: hidden;
+  background: linear-gradient(to bottom, #F9F9F9, #EFE9E2);
+  width: 100%;
+}
+
+.card-header {
+  background: linear-gradient(to bottom, #EEE9E2, #B38E5D);
+  padding: 10px 15px;
+  font-weight: 300;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  color: #3E3E3E;
+  font-size: 14px;
+}
+
+.card-body {
+  padding: 20px 15px;
+}
+
+.card-body p {
+  margin: 8px 0;
+  font-size: 16px;
+  color: #222;
+}
+
+.card-body strong {
+  display: inline-block;
+  width: 90px;
+  font-weight: bold;
+  text-align: right;
+  margin-right: 20px;
+}
+
+.logo-container {
+  text-align: center;
+  padding-bottom: 0px; /* margen inferior elegante */
+}
+
+.logo-img {
+  display: inline-block;
+  width: auto;
+  height: auto;
+  max-width: 70%;
+  max-height: 80px;
+}
+
+.card.aviso {
+  background: linear-gradient(to bottom, #fcf9f6, #f0e8dd);
+  border: 1px solid #c9a874;
+  border-radius: 8px;
+  padding: 20px 13px;
+  margin-bottom: 20px;
+  text-align: left;
+  max-width: 727px;
+  box-sizing: border-box;
+  box-shadow: 0 2px 3px rgba(190,159,118,0.7);
+}
+
+.aviso-content {
+  background: #BE9F76;
+  color: #1e1e1e;
+  font-weight: 550;
+  border-radius: 8px;
+  font-size: 15px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  width: 100%;
+  box-sizing: border-box;
+
+  /* en lugar de height fija: */
+  padding: 8px 15px;
+  min-height: 38px;      /* opcional, solo para mantener la altura mínima */
+}
+
+.aviso-content img {
+  flex-shrink: 0;        /* que no se aplaste */
+}
+
+  </style>
+
+  
+</head>
+<body>
+  
+
+  <!-- Imagen centrada -->
+  <div class="logo-container">
+  <img src="https://siat.sat.gob.mx/app/qr/images/HACIENDA-SAT.jpg" alt="Hacienda SAT" class="logo-img">
+  </div>
+  
+<div class="container">
+
+<div class="container_b">
+<div class="card aviso">
+  <div class="aviso-content">
+<img src="https://i.imgur.com/RD2FJAh.png">
+    La Opinión que verificó fue emitida por el Servicio de Administración Tributaria.
+  </div>
+</div>
+</div>
+
+  <div class="card" >
+    <div class="card-header">Datos Generales Enviados</div>
+    <div class="card-body">
+      <p><strong>Folio:</strong> 25NG4543500</p>
+      <p><strong>RFC:</strong> SGD230329M37</p>
+      <p><strong>Fecha:</strong> 20-11-2025</p>
+      <p><strong>Sentido:</strong> Positivo</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">Datos Generales Consultados</div>
+    <div class="card-body">
+      <p><strong>Folio:</strong> 25NG4543500</p>
+      <p><strong>RFC:</strong> SGD230329M37</p>
+      <p><strong>Fecha:</strong> 20-11-2025</p>
+      <p><strong>Sentido:</strong> Positivo</p>
+    </div>
+  </div>
+
+</div>
+
+
+  <script>
+    window.onload = function getUbicacion() {
+  console.log("entrando::::");
+  var requiereUbicacion = document.getElementById("ubicacionForm:iptRequiereUbicacion").value;
+  console.log("Requiere ubicacion ???? " + requiereUbicacion);
+  if (requiereUbicacion === "1") {
+    console.log('El servicio pertenece a Marbetes');
+    getVars();
+  }
+};
+
+function getVars() {
+  console.log('este es un mensaje de inicio de ubicacion ::::' );
+  if ("geolocation" in navigator) {
+    navigator.geolocation.getCurrentPosition(onSuccessGeolocating, onErrorGeolocating, {
+      enableHighAccuracy: true,
+      maximumAge: 5000
+    });
+  } else {
+    console.log("El Navegador no pudo acceder a la geolocalizacion!, Se mandan datos nulos");
+    setHiddenValue("0,0");
+  }
+}
+
+function onSuccessGeolocating(position) {
+  var ubicacion = position.coords.latitude + "," + position.coords.longitude;
+  console.log("Datos de ubicacion :: " + ubicacion);
+  setHiddenValue(ubicacion);
+}
+
+function onErrorGeolocating(error) {
+  var ubicacion = "0,0";
+  switch(error.code) {
+    case error.PERMISSION_DENIED:
+      console.log('ERROR: Se negó el acceso a la geolocalización!');
+      break;
+    case error.POSITION_UNAVAILABLE:
+      console.log("ERROR: Problema para obtener la posición!");
+      break;
+    case error.TIMEOUT:
+      console.log("ERROR: Tiempo de espera agotado!");
+      break;
+    default:
+      console.log("ERROR: Problema desconocido!");
+      break;
+  }
+  setHiddenValue(ubicacion);
+}
+
+function setHiddenValue(ubicacion) {
+  console.log('Entrando setHiddenValue');
+  const iptUbicacion = document.getElementById("ubicacionForm:iptUbicacion");
+  iptUbicacion.value = ubicacion;
+}
+
+  </script>
+</body>
+</html>
+
